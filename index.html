@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UDL-Kompass: Vom Alltag zur Idee</title>
+  <meta name="description" content="UDL-Leitlinien und KI-Anwendungen im Überblick: Ideen für die Unterrichtsvorbereitung finden, merken und als Spickzettel mitnehmen.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bellefair&family=Nunito+Sans:ital,opsz,wght@0,6..12,400..800;1,6..12,400..800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf no-print">
+    <div class="kopf-innen">
+      <a class="zurueck" href="https://digitale-bildung.my.canva.site/kompass/">← Zur Homepage</a>
+      <h1><a href="#/">UDL-Kompass</a></h1>
+      <p class="untertitel">UDL-Leitlinien und KI-Anwendungen im Überblick: vom Alltag zur Idee</p>
+    </div>
+    <nav class="navi" aria-label="Hauptnavigation">
+      <a href="#/" data-nav="start">Start</a>
+      <a href="#/situation" data-nav="situation">Situation</a>
+      <a href="#/tool" data-nav="tool">Tool</a>
+      <a href="#/alle" data-nav="alle">Alle Leitlinien</a>
+      <a href="#/vorhaben" data-nav="vorhaben" class="navi-vorhaben">☆ Mein Vorhaben <span class="zaehler" id="zaehler" aria-label="gemerkte Ideen">0</span></a>
+    </nav>
+  </header>
+
+  <main id="inhalt" class="inhalt no-print" tabindex="-1"></main>
+
+  <section id="spickzettel" class="print-only" aria-hidden="true"></section>
+
+  <footer class="fuss no-print">
+    <p>Die Struktur orientiert sich an den CAST Universal Design for Learning Guidelines 3.0
+      (© CAST 2024, <a href="https://udlguidelines.cast.org/" target="_blank" rel="noopener">udlguidelines.cast.org</a>).
+      Formulierungen und Umsetzungsideen: eigene.</p>
+  </footer>
+
+  <div id="meldung" class="meldung" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

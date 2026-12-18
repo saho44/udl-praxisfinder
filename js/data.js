@@ -1,5 +1,5 @@
 /*
-  UDL-Kompass – Inhalte
+  UDL-Praxisfinder – Inhalte
   ---------------------
   Hier stehen alle Texte. Zum Ändern einfach den Text zwischen den
   Anführungszeichen "..." anpassen und die Seite neu laden.

@@ -1,4 +1,4 @@
-/* UDL-Kompass – Ablauf der Seite (keine Server, keine Datenbank) */
+/* UDL-Praxisfinder – Ablauf der Seite (keine Server, keine Datenbank) */
 (function () {
   "use strict";
 
@@ -332,7 +332,7 @@
     document.getElementById("spickzettel").innerHTML = `
       <div class="sz-kopf">
         <h1>Mein UDL-Vorhaben</h1>
-        <p>UDL-Kompass · ${datum}</p>
+        <p>UDL-Praxisfinder · ${datum}</p>
       </div>
       ${naechstes.length ? `<section class="sz-gruppe"><h2>🟡 Probiere ich als Nächstes</h2>
         ${naechstes.map((l) => `<div class="sz-eintrag">

@@ -1,5 +1,5 @@
 /* =========================================================
-   UDL-Kompass – Gestaltung
+   UDL-Praxisfinder – Gestaltung
    Farben und Schrift zentral hier anpassen:
    ========================================================= */
 :root {
@@ -30,7 +30,7 @@
   --ampel-grau: #b9c2bd;
 
   /* Schriften: Titel ähnlich wie TT Ramillas, Text ähnlich wie Canva Sans */
-  --schrift-haupttitel: "Archivo Black", "Arial Black", Arial, sans-serif; /* «UDL-Kompass» */
+  --schrift-haupttitel: "Archivo Black", "Arial Black", Arial, sans-serif; /* «UDL-Praxisfinder» */
   --schrift-titel: "Nunito Sans", "Segoe UI", system-ui, Arial, sans-serif; /* übrige Überschriften */
   --schrift: "Nunito Sans", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   --radius: 0;
@@ -73,7 +73,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .zurueck:hover { text-decoration: underline; }
 .kopf h1 {
   margin: .35rem 0 0; font-family: var(--schrift-haupttitel);
-  font-size: clamp(2.2rem, 9vw, 3.2rem); font-weight: 400; line-height: 1.1; /* auf dem Handy etwas kleiner */ letter-spacing: 0;
+  font-size: clamp(1.5rem, 7.5vw, 3.2rem); font-weight: 400; line-height: 1.1; /* auf dem Handy etwas kleiner */ letter-spacing: 0;
 }
 h2, .prinzip-kopf h2 { font-family: var(--schrift-titel); font-weight: 700; }
 .kopf h1 a { color: var(--text); text-decoration: none; }

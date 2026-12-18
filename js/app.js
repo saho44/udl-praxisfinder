@@ -43,8 +43,32 @@
     meldungTimer = setTimeout(() => meldungEl.classList.remove("sichtbar"), 2200);
   }
   // Eigenes Bild, falls eingetragen – sonst das Icon
+  // «1 UDL-Leitlinie», «35 UDL-Leitlinien»
+  function anzahlText(n) {
+    return `${n} UDL-Leitlinie${n === 1 ? "" : "n"}`;
+  }
+
+  // Drehrad für die Überraschung: Grün, Violett, Blau – kräftig und hell im Wechsel
+  function drehrad(klasse) {
+    const farben = ["#0e7a3e", "#acdabd", "#5f2a82", "#cabfd9", "#006eb4", "#a8def3"];
+    const punkt = (winkel) => {
+      const w = (winkel - 90) * Math.PI / 180;
+      return `${(50 + 44 * Math.cos(w)).toFixed(2)} ${(54 + 44 * Math.sin(w)).toFixed(2)}`;
+    };
+    const stuecke = farben.concat(farben).map((f, i) =>
+      `<path d="M50 54 L${punkt(i * 30)} A44 44 0 0 1 ${punkt((i + 1) * 30)} Z" fill="${f}"/>`).join("");
+    return `<svg class="drehrad ${klasse || ""}" viewBox="0 0 100 100" aria-hidden="true">
+      <g class="rad">${stuecke}<circle cx="50" cy="54" r="44" fill="none" stroke="#1d2a24" stroke-width="2.5"/></g>
+      <circle cx="50" cy="54" r="7" fill="#fff" stroke="#1d2a24" stroke-width="2.5"/>
+      <path d="M45 0 H55 L50 20 Z" fill="#1d2a24"/>
+    </svg>`;
+  }
+
   function symbol(eintrag, klasse) {
-    if (eintrag && eintrag.bild) return `<img class="bild ${klasse || ""}" src="${esc(eintrag.bild)}" alt="">`;
+    if (eintrag && eintrag.bild && eintrag.bildHover) {
+      return `<span class="bild-wechsel ${klasse || ""}"><img class="bild bild-normal" src="${esc(eintrag.bild)}" alt=""><img class="bild bild-blau" src="${esc(eintrag.bildHover)}" alt=""></span>`;
+    }
+    if (eintrag && eintrag.bild) return `<img class="bild ${eintrag.grau ? "bild-grau" : ""} ${klasse || ""}" src="${esc(eintrag.bild)}" alt="">`;
     return `<span class="icon ${klasse || ""}" aria-hidden="true">${eintrag ? eintrag.icon : ""}</span>`;
   }
   function toolChip(id) {
@@ -108,29 +132,29 @@
   /* ---------- Seiten ---------- */
   function seiteStart() {
     return `
-      <h2>Wo möchtest du heute ansetzen?</h2>
+      <h2>Wo möchtest du ansetzen?</h2>
       <p class="lead">Finde neue Ideen für deinen Unterricht: Starte entweder bei einer Situation aus dem Schulalltag
-        oder direkt bei einem Tool. Sammle passende Ansätze und nutze sie als praktischen Spickzettel.</p>
+        oder direkt bei einem KI-Tool. Sammle passende Ansätze und nutze sie als praktischen Spickzettel.</p>
       <div class="tueren">
         <a class="tuer" href="#/situation">
           ${symbol(STARTSEITE.tuerSituation, "tuer-icon")}
-          <strong>Was beschäftigt dich?</strong>
-          <span>Wähle eine Situation aus deinem Unterricht und erhalte passende Leitlinien und Ideen.</span>
+          <strong>Unterrichtssituation wählen</strong>
+          <span>Wähle eine konkrete Herausforderung oder Lernbarriere aus deinem Unterricht und erhalte passende UDL-Leitlinien und Ideen.</span>
         </a>
         <a class="tuer" href="#/tool">
           ${symbol(STARTSEITE.tuerTool, "tuer-icon")}
-          <strong>Was kann ich mit … machen?</strong>
-          <span>Wähle ein Tool wie Gemini Notebook oder fobizz und sieh, wofür es sich eignet.</span>
+          <strong>KI-Tools gezielt einsetzen</strong>
+          <span>Wähle ein KI-Tool aus und entdecke, wie es dich bei der Umsetzung von UDL im Unterricht unterstützt.</span>
         </a>
         <a class="tuer" href="#/alle">
           ${symbol(STARTSEITE.tuerAlle, "tuer-icon")}
-          <strong>Alle Leitlinien entdecken</strong>
-          <span>Die 36 Leitlinien in 9 Bereichen, zum Aufklappen und Stöbern.</span>
+          <strong>UDL-Leitlinien entdecken</strong>
+          <span>Alle 36 UDL-Leitlinien übersichtlich zum Aufklappen mit konkreten Ideen für den Alltag sowie für KI und digitale Tools.</span>
         </a>
       </div>
       <div class="ueberraschung">
         <span><strong>Lust auf eine Überraschung?</strong><br>Zeig mir eine zufällige Idee.</span>
-        <button class="wuerfel-knopf" data-wuerfel aria-label="Würfeln: zufällige Idee zeigen">${symbol(STARTSEITE.zufall, "zufall-icon")}</button>
+        <button class="wuerfel-knopf" data-wuerfel aria-label="Drehrad drehen: zufällige Idee zeigen">${drehrad("zufall-icon")}</button>
       </div>`;
   }
 
@@ -141,8 +165,10 @@
       <div class="kacheln">
         ${SITUATIONEN.map((s) => `
           <a class="kachel" href="#/situation/${s.id}">
-            ${symbol(s)}
-            <span>${esc(s.text)}<small>${s.leitlinien.length} Leitlinien</small></span>
+            ${s.bild
+              ? `<span class="bild-wechsel">${symbol(s, "bild-normal")}<img class="bild bild-blau" src="${esc(s.bild.replace("bilder/", "bilder/blau/"))}" alt=""></span>`
+              : symbol(s)}
+            <span>${esc(s.text)}<small>${anzahlText(s.leitlinien.length)}</small></span>
           </a>`).join("")}
       </div>`;
   }
@@ -164,14 +190,18 @@
 
   function seiteTools() {
     return `
-      <h2>Was kann ich mit … machen?</h2>
-      <p class="lead">Wähle ein Tool. Du siehst alle Leitlinien, bei denen es dich unterstützt. Der passende Absatz ist jeweils hervorgehoben.</p>
+      <h2>Wofür eignet sich welches KI-Tool?</h2>
+      <p class="lead">Wähle ein KI-Tool. Du siehst alle UDL-Leitlinien, bei denen es dich unterstützt. Die passenden Ideen für KI und digitale Tools sind jeweils hervorgehoben.</p>
       <div class="kacheln">
         ${Object.entries(TOOLS).map(([id, t]) => `
           <a class="kachel" href="#/tool/${id}">
             ${symbol(t)}
-            <span>${esc(t.name)}<small>${esc(t.beschreibung)} · ${anzahlFuerTool(id)} Leitlinien</small></span>
+            <span>${esc(t.name)}<small>${esc(t.beschreibung)}</small><small>${anzahlText(anzahlFuerTool(id))}</small></span>
           </a>`).join("")}
+      </div>
+      <div class="ki-warnung" role="note">
+        <p>Der Einsatz von KI-Tools im Bildungskontext muss stets unter Beachtung des Datenschutzes und der ethischen Verantwortung erfolgen. Der Mensch bleibt die entscheidende Instanz: KI kann bei der Strukturierung oder Analyse von Daten unterstützen, doch die Ergebnisse müssen zwingend kritisch hinterfragt und geprüft werden. KI-Tools sind fehleranfällig.</p>
+        <span class="ki-warnung-zeichen" aria-hidden="true">!</span>
       </div>`;
   }
 
@@ -181,8 +211,10 @@
     const liste = LEITLINIEN.filter((l) => l.ki.some((a) => a.tools.includes(id)));
     return `
       <p class="brotkrumen"><a href="#/tool">← Alle Tools</a></p>
-      <h2>${symbol(t, "titel-bild")} Was kann ich mit ${esc(t.name)} machen?</h2>
-      <p class="lead">${liste.length} Leitlinien. ${t.url ? `Zum Tool: <a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.url.replace("https://", ""))} ↗</a>` : esc(t.beschreibung)}</p>
+      <h2>${symbol(t, "titel-bild")} ${esc(t.titel || t.name)}</h2>
+      <p class="lead">${esc(t.text || t.beschreibung)}</p>
+      ${t.links && t.links.length ? `<p class="tool-links">${t.links.length > 1 ? "Links" : "Link"}: ${t.links
+        .map((k) => `<a href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k.text)}</a>`).join(" | ")}</p>` : ""}
       <div class="karten">${liste.map((l) => karte(l, { tool: id, aufklappbar: true, offen: true })).join("")}</div>
       ${weiterKnoepfe()}`;
   }
@@ -216,7 +248,7 @@
       return null;
     }
     return `
-      <h2>🎲 Deine Überraschungs-Idee</h2>
+      <h2>${drehrad("titel-bild")} Deine Überraschungs-Idee</h2>
       <p class="lead">Passt sie zu deinem Unterricht? Merke sie dir oder ziehe eine neue.</p>
       <div class="karten">${karte(l)}</div>
       <div class="knopfreihe">
@@ -266,8 +298,8 @@
             <fieldset class="ampel">
               <legend>Stand für ${esc(nr)}</legend>
               ${AMPEL.map((a) => `
-                <label><input type="radio" name="ampel-${esc(nr)}" value="${a.id}" data-ampel="${esc(nr)}" ${vorhaben[nr] === a.id ? "checked" : ""}>
-                  <span class="punkt ${a.id}" aria-hidden="true"></span> ${a.label}</label>`).join("")}
+                <label class="wahl-${a.id}"><input type="radio" name="ampel-${esc(nr)}" value="${a.id}" data-ampel="${esc(nr)}" ${vorhaben[nr] === a.id ? "checked" : ""}>
+                  <svg class="ampel-stern" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg> ${a.label}</label>`).join("")}
             </fieldset>
           </div>`;
         }).join("")}
@@ -365,15 +397,22 @@
     const alle = e.target.closest("[data-alle]");
     if (alle) { document.querySelectorAll(".aufklappen").forEach((b) => klappe(b, alle.dataset.alle === "auf")); return; }
 
-    // Würfel schütteln, nach 3 Sekunden zur zufälligen Idee wechseln
+    // Drehrad drehen, nach 3 Sekunden zur zufälligen Idee wechseln
     if (e.target.closest("[data-wuerfel]")) {
       e.preventDefault();
       const kasten = document.querySelector(".ueberraschung");
       if (!kasten || kasten.classList.contains("rollt")) return;
       const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // Zuerst die Idee wählen, dann das Rad so drehen, dass der Pfeil auf ihrer Farbe landet:
+      // Felder 0/1 Grün (Engagement), 2/3 Violett (Repräsentation), 4/5 Blau (Handlung & Ausdruck), dann nochmals
+      const idee = LEITLINIEN[Math.floor(Math.random() * LEITLINIEN.length)];
+      const start = { engagement: 0, repraesentation: 2, ausdruck: 4 }[prinzipVon(idee.nr).id];
+      const feld = start + Math.floor(Math.random() * 2) + (Math.random() < 0.5 ? 0 : 6);
+      const winkel = feld * 30 + 5 + Math.random() * 20; // nicht genau auf einer Feldgrenze
+      kasten.style.setProperty("--ende", (1440 + 360 - winkel) + "deg");
       kasten.classList.add("rollt");
-      meldung("Es wird gewürfelt …");
-      setTimeout(() => { location.hash = "#/idee"; }, ruhig ? 300 : 3000);
+      meldung("Das Rad dreht sich …");
+      setTimeout(() => { location.hash = "#/idee/" + idee.nr; }, ruhig ? 300 : 3000);
       return;
     }
 

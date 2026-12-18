@@ -30,7 +30,8 @@
   --ampel-grau: #b9c2bd;
 
   /* Schriften: Titel ähnlich wie TT Ramillas, Text ähnlich wie Canva Sans */
-  --schrift-titel: "Bellefair", Georgia, "Times New Roman", serif;
+  --schrift-haupttitel: "Archivo Black", "Arial Black", Arial, sans-serif; /* «UDL-Kompass» */
+  --schrift-titel: "Nunito Sans", "Segoe UI", system-ui, Arial, sans-serif; /* übrige Überschriften */
   --schrift: "Nunito Sans", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   --radius: 0;
   --schatten: 0 2px 10px rgba(29, 42, 36, 0.08);
@@ -71,14 +72,16 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .zurueck { font-size: .9rem; text-decoration: none; font-weight: 600; }
 .zurueck:hover { text-decoration: underline; }
 .kopf h1 {
-  margin: .35rem 0 0; font-family: var(--schrift-titel);
-  font-size: 2.4rem; font-weight: 400; line-height: 1.15; letter-spacing: 0;
-  /* Bellefair gibt es nur in einer Stärke: der Umriss macht die Schrift fetter */
-  -webkit-text-stroke: 1.2px currentColor;
+  margin: .35rem 0 0; font-family: var(--schrift-haupttitel);
+  font-size: clamp(2.2rem, 9vw, 3.2rem); font-weight: 400; line-height: 1.1; /* auf dem Handy etwas kleiner */ letter-spacing: 0;
 }
-h2, .prinzip-kopf h2 { font-family: var(--schrift-titel); font-weight: 400; }
+h2, .prinzip-kopf h2 { font-family: var(--schrift-titel); font-weight: 700; }
 .kopf h1 a { color: var(--text); text-decoration: none; }
-.untertitel { margin: .2rem 0 .4rem; color: var(--text); }
+/* «UDL» in den Farben der drei Prinzipien (kräftige Töne aus der Farbgrafik) */
+.kopf h1 .u { color: #0e7a3e; } /* Grün  – Engagement */
+.kopf h1 .d { color: #5f2a82; } /* Violett – Repräsentation */
+.kopf h1 .l { color: #006eb4; } /* Blau  – Handlung & Ausdruck */
+.untertitel { margin: .3rem 0 1.4rem; color: var(--text); font-size: 1.2rem; } /* gleich gross wie die Kartentitel */
 
 .navi {
   max-width: 1050px; margin: 0 auto; padding: 0 1rem;
@@ -91,7 +94,8 @@ h2, .prinzip-kopf h2 { font-family: var(--schrift-titel); font-weight: 400; }
 .navi a:hover { background: rgba(0,0,0,.05); }
 .navi a[aria-current="page"] {
   background: var(--hintergrund);
-  box-shadow: 0 1px 0 var(--hintergrund); /* deckt die Linie darunter ab: weiss geht direkt in weiss über */
+  border-radius: 10px 10px 0 0;
+  box-shadow: 0 1px 0 var(--hintergrund); /* weiss geht direkt in weiss über */
 }
 .navi-vorhaben { margin-left: auto; }
 .zaehler {
@@ -105,6 +109,7 @@ h2, .prinzip-kopf h2 { font-family: var(--schrift-titel); font-weight: 400; }
 .inhalt:focus { outline: none; }
 h2 { font-size: 1.45rem; margin: 0 0 .4rem; }
 .lead { color: var(--text-leise); margin: 0 0 1.25rem; max-width: 46rem; }
+.tool-links { margin: -.5rem 0 1.5rem; }
 
 /* Türen auf der Startseite */
 .tueren {
@@ -125,42 +130,26 @@ h2 { font-size: 1.45rem; margin: 0 0 .4rem; }
 /* Eigene Bilder statt Icons */
 .bild { display: block; object-fit: contain; }
 .tuer .bild { height: 72px; width: 110px; object-position: left center; }
-.kachel .bild { width: 44px; height: 44px; flex: none; }
+.kachel .bild { height: 60px; width: 90px; flex: none; object-position: left center; }
 .ueberraschung .bild { width: 48px; height: 48px; }
-.zufall-icon { font-size: 1.6rem; }
 
-/* Würfel: anklickbar, schüttelt sich beim Würfeln */
+/* Drehrad: anklickbar, dreht sich und bleibt zufällig stehen */
 .wuerfel-knopf {
   all: unset; cursor: pointer; display: inline-flex; padding: .2rem;
 }
 .wuerfel-knopf:focus-visible { outline: 3px solid var(--akzent); outline-offset: 3px; }
-.wuerfel-knopf:hover .zufall-icon { transform: rotate(-8deg); }
-.zufall-icon { transition: transform .2s; }
-.ueberraschung.rollt .zufall-icon { animation: wuerfeln 3s ease-in-out; }
-.ueberraschung.rollt .knopf-rund { opacity: .6; pointer-events: none; }
-@keyframes wuerfeln {
-  0%   { transform: translate(0, 0) rotate(0); }
-  5%   { transform: translate(-4px, -6px) rotate(-25deg); }
-  10%  { transform: translate(5px, 2px) rotate(30deg); }
-  15%  { transform: translate(-6px, 4px) rotate(-40deg); }
-  20%  { transform: translate(6px, -5px) rotate(55deg); }
-  25%  { transform: translate(-5px, 6px) rotate(-60deg); }
-  30%  { transform: translate(4px, -4px) rotate(90deg); }
-  35%  { transform: translate(-6px, 3px) rotate(-80deg); }
-  40%  { transform: translate(5px, 5px) rotate(120deg); }
-  45%  { transform: translate(-4px, -6px) rotate(-110deg); }
-  50%  { transform: translate(6px, 2px) rotate(160deg); }
-  55%  { transform: translate(-5px, 4px) rotate(-150deg); }
-  60%  { transform: translate(4px, -5px) rotate(200deg); }
-  65%  { transform: translate(-3px, 3px) rotate(-170deg); }
-  70%  { transform: translate(3px, -3px) rotate(220deg); }
-  78%  { transform: translate(-2px, 2px) rotate(250deg); }
-  86%  { transform: translate(1px, -1px) rotate(300deg); }
-  94%  { transform: translate(0, 0) rotate(345deg); }
-  100% { transform: translate(0, 0) rotate(360deg); }
+.drehrad { display: inline-block; flex: none; }
+.drehrad.zufall-icon { width: 56px; height: 56px; }
+.drehrad.titel-bild { width: 1.4em; height: 1.4em; vertical-align: -.3em; }
+.drehrad .rad { transform-box: view-box; transform-origin: 50px 54px; transition: transform .3s; }
+.wuerfel-knopf:hover .rad { transform: rotate(30deg); }
+.ueberraschung.rollt .rad { animation: drehen 3s cubic-bezier(.12, .7, .2, 1) forwards; }
+@keyframes drehen {
+  from { transform: rotate(0); }
+  to   { transform: rotate(var(--ende, 1530deg)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ueberraschung.rollt .zufall-icon { animation: none; }
+  .ueberraschung.rollt .rad { animation: none; }
 }
 .chip-bild { width: 1.1em; height: 1.1em; vertical-align: -.2em; object-fit: contain; }
 .titel-bild { width: 1.3em; height: 1.3em; vertical-align: -.25em; display: inline-block; }
@@ -186,13 +175,28 @@ h2 { font-size: 1.45rem; margin: 0 0 .4rem; }
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
 }
 .kachel {
-  display: flex; gap: .75rem; align-items: flex-start;
-  padding: 1rem; border-radius: 0;
+  /* wie die Karten auf der Startseite: Bild oben, Text darunter */
+  display: flex; flex-direction: column; gap: .75rem; align-items: flex-start;
+  padding: 1.25rem; border-radius: 0;
   background: var(--weiss); border: 2px solid var(--rand);
   text-decoration: none; color: var(--text); font-weight: 600;
+  box-shadow: var(--schatten);
 }
 .kachel:hover { border-color: var(--akzent); }
-.kachel .icon { font-size: 1.5rem; line-height: 1.2; }
+/* Graues Bild wird farbig, wenn der Rahmen blau wird */
+.bild-grau { filter: grayscale(1); opacity: .75; transition: filter .2s, opacity .2s; }
+.tuer:hover .bild-grau, .tuer:focus-visible .bild-grau { filter: none; opacity: 1; }
+/* Bild wird blau, wenn der Rahmen blau wird (blaue Fassung in bilder/blau/) */
+.bild-wechsel .bild-blau { display: none; }
+.kachel:hover .bild-wechsel .bild-normal,
+.kachel:focus-visible .bild-wechsel .bild-normal,
+.tuer:hover .bild-wechsel .bild-normal,
+.tuer:focus-visible .bild-wechsel .bild-normal { display: none; }
+.kachel:hover .bild-wechsel .bild-blau,
+.kachel:focus-visible .bild-wechsel .bild-blau,
+.tuer:hover .bild-wechsel .bild-blau,
+.tuer:focus-visible .bild-wechsel .bild-blau { display: block; }
+.kachel .icon { font-size: 2rem; line-height: 1.2; }
 .kachel > span:last-child { min-width: 0; overflow-wrap: break-word; }
 .kachel small { display: block; font-weight: 400; color: var(--text-leise); }
 
@@ -253,7 +257,7 @@ h2 { font-size: 1.45rem; margin: 0 0 .4rem; }
   white-space: nowrap;
 }
 .stern:hover { border-color: var(--akzent); }
-.stern[aria-pressed="true"] { background: var(--ampel-gelb); border-color: var(--ampel-gelb); }
+.stern[aria-pressed="true"] { background: var(--creme); border-color: #f0e2c8; } /* gemerkt: beige */
 
 .karte-inhalt { padding: 0 1.1rem 1.1rem; display: grid; gap: 1rem; }
 .karte-inhalt[hidden] { display: none; }
@@ -319,12 +323,15 @@ a.chip:hover { background: var(--prinzip-farbe, var(--mint)); }
   font-size: .9rem; background: var(--weiss);
 }
 .ampel input { position: absolute; opacity: 0; }
-.ampel input:focus-visible + span { outline: 3px solid var(--akzent); outline-offset: 3px; }
-.ampel .punkt { width: .8rem; height: .8rem; border-radius: 50%; display: inline-block; }
-.ampel label:has(input:checked) { border-color: var(--text); font-weight: 700; }
-.punkt.gruen { background: var(--ampel-gruen); }
-.punkt.gelb { background: var(--ampel-gelb); }
-.punkt.grau { background: var(--ampel-grau); }
+.ampel input:focus-visible + .ampel-stern { outline: 3px solid var(--akzent); outline-offset: 3px; }
+/* Stern: leer mit schwarzer Linie */
+.ampel-stern { width: 1.1rem; height: 1.1rem; flex: none; fill: none; stroke: var(--text); stroke-width: 1.6; stroke-linejoin: round; }
+/* angeklickt: Rahmen und Stern in der Farbe der Wahl */
+.ampel .wahl-gelb { --wahl: #006eb4; }  /* Probiere ich als Nächstes: Blau */
+.ampel .wahl-gruen { --wahl: #0e7a3e; } /* Mache ich schon: Grün */
+.ampel .wahl-grau { --wahl: #5f2a82; }  /* Später: Violett */
+.ampel input:checked + .ampel-stern { fill: var(--wahl); stroke: var(--wahl); }
+.ampel label:has(input:checked) { border-color: var(--wahl); font-weight: 700; }
 
 .leer {
   background: var(--weiss); border: 2px dashed var(--rand); border-radius: 0;
@@ -367,3 +374,19 @@ a.chip:hover { background: var(--prinzip-farbe, var(--mint)); }
   .sz-fuss { margin-top: 1.5rem; font-size: .8rem; color: #666; }
   a { color: inherit; text-decoration: none; }
 }
+
+/* Hinweis zum Umgang mit KI (Seite KI-Tools): runder schwarzer Rahmen, rotes Ausrufezeichen */
+.ki-warnung {
+  position: relative; margin: 2.5rem 0 1.5rem;
+  border: 3px solid #f0e2c8; border-radius: 18px; /* Beige wie die Linie unter dem Kopf */
+  padding: 1.1rem 1.4rem; padding-right: 4.5rem; background: var(--hintergrund);
+}
+.ki-warnung p { margin: 0; }
+.ki-warnung-zeichen {
+  position: absolute; right: 2.2rem; bottom: -1.6rem;
+  width: 3.6rem; height: 3.6rem; border-radius: 50% 50% 50% 8%;
+  background: #e10600; color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--schrift-haupttitel); font-size: 2.2rem; line-height: 1;
+}
+@media print { .ki-warnung-zeichen { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }

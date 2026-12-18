@@ -40,19 +40,53 @@ const BEREICHE = {
   Ist kein Bild eingetragen, erscheint das Icon (icon: "...").
 */
 const STARTSEITE = {
-  tuerSituation: { icon: "🧭", bild: "bilder/kompass.png" },
-  tuerTool:      { icon: "🧰", bild: "bilder/ki-chip.png" },
-  tuerAlle:      { icon: "🗂️", bild: "bilder/leitlinien-raster.webp" },
+  // bildHover: erscheint, wenn die Maus über der Karte ist (Rahmen wird blau)
+  tuerSituation: { icon: "🧭", bild: "bilder/unterrichtssituation-schwarz.png", bildHover: "bilder/unterrichtssituation.png" },
+  tuerTool:      { icon: "🧰", bild: "bilder/ki-chip-schwarz.png", bildHover: "bilder/ki-chip.png" },
+  // grau: true -> Bild ist grau und wird farbig, wenn die Maus über der Karte ist
+  tuerAlle:      { icon: "🗂️", bild: "bilder/leitlinien-raster.webp", grau: true },
   zufall:        { icon: "🎲", bild: "bilder/wuerfel.png" },
 };
 
 const TOOLS = {
-  chatbot:    { name: "Chatbots", icon: "💬", bild: "bilder/tool-chatbot.png", beschreibung: "z. B. ChatGPT, Claude, Copilot, Mistral" },
-  ludia:      { name: "Ludia", icon: "🎲", bild: "bilder/tool-ludia.png", beschreibung: "KI-Assistenz für Lehrpersonen" },
-  schabi:     { name: "schabi.ch", icon: "🏫", bild: "bilder/tool-schabi.png", beschreibung: "Klassenseiten und KI-Werkzeuge", url: "https://schabi.ch" },
-  fobizz:     { name: "fobizz", icon: "🧰", bild: "bilder/tool-fobizz.png", beschreibung: "KI-Werkzeuge und digitale Tafel", url: "https://fobizz.com" },
-  notebooklm: { name: "Gemini Notebook", icon: "📓", bild: "bilder/tool-gemini-notebook.png", beschreibung: "Quellen zusammenfassen, Audio, Mindmaps", url: "https://notebooklm.google" },
-  napkin:     { name: "Napkin", icon: "✏️", bild: "bilder/tool-napkin.png", beschreibung: "Texte visuell darstellen", url: "https://napkin.ai" },
+  // titel: Überschrift auf der Tool-Seite (sonst name) · text: Erklärung auf der Tool-Seite
+  // links: Liste von Links, die auf der Tool-Seite angezeigt werden
+  chatbot: {
+    name: "Chatbots", icon: "💬", bild: "bilder/tool-chatbot.png", beschreibung: "Z. B. Copilot, ChatGPT, Gemini, Claude, Mistral",
+    text: "KI-Chatbots beantworten Fragen, schreiben oder vereinfachen Texte und generieren im Dialog passende Unterrichtsideen. Sie eignen sich vielseitig zum Differenzieren, Übersetzen und Vorbereiten von Materialien.",
+    links: [
+      { text: "ChatGPT", url: "https://chatgpt.com/" },
+      { text: "Claude", url: "https://claude.ai/" },
+      { text: "Copilot", url: "https://copilot.microsoft.com/" },
+      { text: "Gemini", url: "https://gemini.google.com/" },
+      { text: "Mistral", url: "https://chat.mistral.ai/" },
+    ],
+  },
+  ludia: {
+    name: "Ludia", icon: "🎲", bild: "bilder/tool-ludia.png", beschreibung: "KI-Chatbot speziell für UDL",
+    text: "Ludia ist ein kostenloser KI-Chatbot, der speziell auf die UDL-Leitlinien (Universal Design for Learning) trainiert wurde. Er hilft Lehrpersonen gezielt dabei, Lernbarrieren im Unterricht abzubauen und inklusive Lernsettings zu planen.",
+    links: [{ text: "poe.com/Ludia", url: "https://poe.com/Ludia" }],
+  },
+  schabi: {
+    name: "schabi", icon: "🏫", bild: "bilder/tool-schabi.png", beschreibung: "KI-Werkzeuge und Klassenseiten",
+    text: "Schabi ist eine Schweizer Lernplattform, mit der Lehrpersonen übersichtliche Klassenseiten, Linksammlungen und Übungen erstellen können. Ergänzend bietet die Plattform datenschutzkonforme KI-Werkzeuge speziell für den Schulalltag.",
+    links: [{ text: "schabi.ch", url: "https://schabi.ch" }],
+  },
+  fobizz: {
+    name: "fobizz", icon: "🧰", bild: "bilder/tool-fobizz.png", beschreibung: "KI-Werkzeuge und digitale Tafel",
+    text: "fobizz ist eine datenschutzkonforme Bildungsplattform für Schulen mit digitalen Tafeln, Arbeitsblättern und integrierten KI-Werkzeugen. Lehrpersonen können damit Materialien erstellen, anpassen und direkt mit der Klasse teilen.",
+    links: [{ text: "fobizz.com", url: "https://fobizz.com" }],
+  },
+  notebooklm: {
+    name: "Gemini Notebook", icon: "📓", bild: "bilder/tool-gemini-notebook.png", beschreibung: "Quellen zusammenfassen, Audio, Mindmaps",
+    text: "Dieses KI-Notizbuch verarbeitet eigene Quellen wie PDFs, Texte oder Webseiten und erstellt daraus Zusammenfassungen, Mindmaps oder Audio-Übersichten. Die Antworten basieren ausschliesslich auf den hochgeladenen Dokumenten.",
+    links: [{ text: "notebooklm.google.com", url: "https://notebooklm.google.com" }],
+  },
+  napkin: {
+    name: "Napkin", icon: "✏️", bild: "bilder/tool-napkin.png", beschreibung: "Texte visuell darstellen",
+    text: "Napkin verwandelt geschriebene Texte per Klick in übersichtliche Grafiken, Diagramme und visuelle Skizzen. So lassen sich komplexe Zusammenhänge schnell und verständlich für Lernende aufbereiten.",
+    links: [{ text: "napkin.ai", url: "https://napkin.ai" }],
+  },
   weitere:    { name: "Weitere", icon: "➕", bild: "bilder/tool-weitere.png", beschreibung: "Gebärdensprache, Untertitel" },
 };
 
@@ -63,10 +97,9 @@ const LEITLINIEN = [
     titel: "Optimiere Wahlmöglichkeiten und Autonomie.",
     alltag: "Choice Boards, die Wahlmöglichkeiten für verschiedene Lernphasen (Eintauchen, Üben, Dokumentieren) bieten.",
     ki: [
-      { tools: ["chatbot", "ludia"], text: "Mit Chatbots oder Ludia lassen sich dazu Inhalte für ein Choice Board zu verschiedenen Lernphasen (Eintauchen, Üben, Dokumentieren) erstellen, die anschliessend auf einer Anzeigeplattform präsentiert werden können, z. B. als Klassenseite mit Schabi.ch oder als Digitale Tafel mit fobizz.com." },
+      { tools: ["chatbot", "ludia"], text: "Mit Chatbots oder Ludia lassen sich dazu Inhalte für ein Choice Board zu verschiedenen Lernphasen (Eintauchen, Üben, Dokumentieren) erstellen, die anschliessend auf einer Anzeigeplattform präsentiert werden können, z. B. als Klassenseite mit schabi oder als Digitale Tafel mit fobizz." },
     ],
     hinweis: "Choice Boards selbst sind Anzeigeplattformen und keine KI-gestützten Tools.",
-    links: [{ text: "Weitere Informationen zu Choice Boards", url: "https://www.novakeducation.com/blog/choice-boards" }],
   },
   {
     nr: "7.2",
@@ -183,7 +216,7 @@ const LEITLINIEN = [
     titel: "Unterstütze verschiedene Möglichkeiten, Informationen aufzunehmen.",
     alltag: "Inhalte multimedial aufbereiten und Alternativen wie Audiofassungen, Kurzzusammenfassungen, Infografiken oder Leitfragen zur Auswahl anbieten.",
     ki: [
-      { tools: ["schabi", "fobizz", "notebooklm"], text: "Mit schabi.ch, fobizz.com oder Gemini Notebook können Informationen in unterschiedliche Darstellungsformen überführt werden, zum Beispiel als Audiofassung, Transkript, Kurzfassung, Mindmap, Infografik, Folienübersicht, Quiz oder Präsentation. So entstehen mehrere Zugänge zum gleichen Inhalt, die je nach Lernvoraussetzungen, Sprache, Aufmerksamkeit oder Arbeitsweise genutzt werden können." },
+      { tools: ["schabi", "fobizz", "notebooklm"], text: "Mit schabi, fobizz oder Gemini Notebook können Informationen in unterschiedliche Darstellungsformen überführt werden, zum Beispiel als Audiofassung, Transkript, Kurzfassung, Mindmap, Infografik, Folienübersicht, Quiz oder Präsentation. So entstehen mehrere Zugänge zum gleichen Inhalt, die je nach Lernvoraussetzungen, Sprache, Aufmerksamkeit oder Arbeitsweise genutzt werden können." },
     ],
   },
   {
@@ -202,7 +235,7 @@ const LEITLINIEN = [
     alltag: "Fachwortschatz, Symbole und Sprachstrukturen durch visuelle Hilfen, konkrete Beispiele und klare Darstellungsraster verständlich aufbereiten.",
     ki: [
       { tools: ["chatbot"], text: "Mit Chatbots können Fachbegriffe, Symbole und Sprachstrukturen in einfacher Sprache erklärt, mit Beispielen ergänzt und verständlich aufbereitet werden." },
-      { tools: ["schabi", "fobizz"], text: "Mit schabi.ch oder fobizz.com können Vokabeln, Symbole und sprachliche Strukturen vereinfacht, mit Beispielsätzen ergänzt und in übersichtlicher Form dargestellt werden." },
+      { tools: ["schabi", "fobizz"], text: "Mit schabi oder fobizz können Vokabeln, Symbole und sprachliche Strukturen vereinfacht, mit Beispielsätzen ergänzt und in übersichtlicher Form dargestellt werden." },
       { tools: ["notebooklm"], text: "Mit Gemini Notebook können aus vorhandenen Fachtexten oder Quellen Erklärungen, Zusammenfassungen und strukturierte Übersichten zu Vokabeln, Symbolen und Sprachstrukturen erstellt werden." },
     ],
   },
@@ -212,7 +245,7 @@ const LEITLINIEN = [
     alltag: "Texte, mathematische Symbole und Formeln durch Lesehilfen und den gezielten Wechsel von Repräsentationsebenen zugänglich machen.",
     ki: [
       { tools: ["chatbot"], text: "Mit Chatbots können Texte vereinfacht, Begriffe erklärt, Schlüsselbegriffe herausgearbeitet und Zusammenfassungen erstellt werden. Ausserdem können Symbole oder mathematische Notationen in Worten beschrieben und Inhalte in unterschiedlichen Darstellungsformen formuliert werden, zum Beispiel als sprachliche Erklärung oder als Schrittfolge." },
-      { tools: ["schabi", "fobizz"], text: "Mit schabi.ch und fobizz.com können Texte vorgelesen, aus Tonspuren oder Videos Transkripte erstellt, Texte aus Bildern oder PDFs erkannt sowie Inhalte zusammengefasst, übersetzt und vereinfacht werden. Dadurch können Texte, Symbole und teilweise auch mathematische Notationen in unterstützenden Formaten aufbereitet werden." },
+      { tools: ["schabi", "fobizz"], text: "Mit schabi und fobizz können Texte vorgelesen, aus Tonspuren oder Videos Transkripte erstellt, Texte aus Bildern oder PDFs erkannt sowie Inhalte zusammengefasst, übersetzt und vereinfacht werden. Dadurch können Texte, Symbole und teilweise auch mathematische Notationen in unterstützenden Formaten aufbereitet werden." },
       { tools: ["notebooklm"], text: "Mit Gemini Notebook können Inhalte aus vorhandenen Quellen in unterschiedliche Formate überführt werden, zum Beispiel als Audio-Übersicht, Präsentation, Videoübersicht, Mindmap, Bericht, Karteikarten, Quiz, Infografik oder Datentabelle." },
     ],
   },
@@ -222,7 +255,7 @@ const LEITLINIEN = [
     alltag: "Sprachliche und kulturelle Vielfalt sichtbar machen, Informationen mehrsprachig bereitstellen sowie Wortschatz durch Übersetzungen, Aussprachehilfen, visuelle Stützen und Translanguaging verständlich aufbereiten.",
     ki: [
       { tools: ["chatbot"], text: "Mithilfe von Chatbots können Begriffe, Redewendungen und Inhalte in verschiedenen Sprachen erklärt, übersetzt und in vereinfachter Form aufbereitet werden. Sie können Informationen in einer verständlichen Sprache vermitteln und Unterschiede zwischen Sprachen aufzeigen." },
-      { tools: ["schabi", "fobizz"], text: "Mit schabi.ch und fobizz.com können Audio und Video in Text umgewandelt, Materialien sprachlich angepasst und Texte auch in andere oder in einfache Sprache übertragen werden. Dadurch können Inhalte nicht nur gelesen, sondern auch gehört, mitgelesen und leichter verstanden werden." },
+      { tools: ["schabi", "fobizz"], text: "Mit schabi und fobizz können Audio und Video in Text umgewandelt, Materialien sprachlich angepasst und Texte auch in andere oder in einfache Sprache übertragen werden. Dadurch können Inhalte nicht nur gelesen, sondern auch gehört, mitgelesen und leichter verstanden werden." },
       { tools: ["notebooklm"], text: "Mit Gemini Notebook können hochgeladene Quellen in der gewählten Ausgabesprache zusammengefasst, erklärt und als Audio Overview in vielen Sprachen aufbereitet werden." },
     ],
   },
@@ -232,7 +265,7 @@ const LEITLINIEN = [
     alltag: "Vorurteile sowie Sprachbarrieren abbauen, sprachliche Vielfalt wertschätzen, Informationen mehrsprachig bereitstellen und auf diskriminierende Sprache oder Symbole verzichten.",
     ki: [
       { tools: ["chatbot", "schabi", "fobizz"], text: "Mit Chatbots können Texte auf mögliche Vorurteile, diskriminierende Begriffe oder einseitige Formulierungen geprüft und in wertschätzende, einfache oder mehrsprachige Sprache umformuliert werden. Solche textbasierten KI-Funktionen werden bei Schabi und fobizz ausdrücklich für schulische Textarbeit angeboten." },
-      { tools: ["weitere"], text: "Ergänzend lassen sich Inhalte in Gebärdensprache bereitstellen, z. B. mit gebaerdensprach-avatar.de, oder mit Untertiteln versehen, z. B. in PowerPoint, canva.com oder youtube.com." },
+      { tools: ["weitere"], text: "Ergänzend lassen sich Inhalte in Gebärdensprache bereitstellen, z. B. mit einem Gebärdensprach-Avatar, oder mit Untertiteln versehen, z. B. in PowerPoint." },
     ],
   },
   {
@@ -241,9 +274,9 @@ const LEITLINIEN = [
     alltag: "Verschiedene Medien einsetzen, Schlüsselbegriffe und Konzepte multiperspektivisch visualisieren sowie Verknüpfungen zwischen Text und Darstellung explizit aufzeigen.",
     ki: [
       { tools: ["chatbot"], text: "Mit Chatbots können Bilder, einfache Diagramme, Comics oder Storyboards erstellt und Texte mit passenden visuellen Erklärungen verbunden werden. Ausserdem können hochgeladene Bilder, Diagramme oder Schaubilder analysiert und erklärt werden." },
-      { tools: ["schabi", "fobizz"], text: "Mit schabi.ch und fobizz.com können Bilder, Audio- und Videodateien sowie Texte miteinander kombiniert und so aufbereitet werden, dass Schlüsselbegriffe und Inhalte in verschiedenen medialen Formen veranschaulicht werden. Dadurch können Informationen auch gehört, gesehen und mit weiteren Darstellungen wie Visualisierungen oder multimedialen Elementen verbunden werden." },
+      { tools: ["schabi", "fobizz"], text: "Mit schabi und fobizz können Bilder, Audio- und Videodateien sowie Texte miteinander kombiniert und so aufbereitet werden, dass Schlüsselbegriffe und Inhalte in verschiedenen medialen Formen veranschaulicht werden. Dadurch können Informationen auch gehört, gesehen und mit weiteren Darstellungen wie Visualisierungen oder multimedialen Elementen verbunden werden." },
       { tools: ["notebooklm"], text: "Mit Gemini Notebook können hochgeladene Quellen zusammengefasst, erklärt und als Audio-Überblick aufbereitet werden. Dadurch können zentrale Inhalte aus Texten zusätzlich in einer anderen medialen Form dargestellt werden." },
-      { tools: ["napkin"], text: "Napkin.ai kann genutzt werden, um Texte visuell darzustellen." },
+      { tools: ["napkin"], text: "Napkin kann genutzt werden, um Texte visuell darzustellen." },
     ],
   },
 
@@ -254,7 +287,7 @@ const LEITLINIEN = [
     alltag: "Neue Lerninhalte systematisch mit Vorwissen verknüpfen, indem bestehende Konzepte aktiviert und visuelle Lernelemente wie Advance Organizer, Analogien oder Modelle zum Aufbau von Zusammenhängen eingesetzt werden.",
     ki: [
       { tools: ["chatbot"], text: "Mit Chatbots können Vorwissen, Analogien, Beispiele und einfache Advance Organizer gezielt aufbereitet sowie Bilder und Diagramme erklärt werden." },
-      { tools: ["schabi", "fobizz"], text: "Mit schabi.ch und fobizz.com können Texte, Bilder, Audio und Video so gebündelt werden, dass bekannte Inhalte zuerst aktiviert und neue Inhalte daran angeknüpft werden können." },
+      { tools: ["schabi", "fobizz"], text: "Mit schabi und fobizz können Texte, Bilder, Audio und Video so gebündelt werden, dass bekannte Inhalte zuerst aktiviert und neue Inhalte daran angeknüpft werden können." },
       { tools: ["notebooklm"], text: "Mit Gemini Notebook können hochgeladene Quellen als Mindmap oder Audio Zusammenfassung aufbereitet werden, damit Vorwissen vor dem Einstieg sichtbar und nutzbar gemacht werden kann." },
     ],
   },
@@ -264,9 +297,9 @@ const LEITLINIEN = [
     alltag: "Muster, Schlüsselinformationen und Leitideen durch visuelle Hervorhebungen, grafische Organizer und gezielte Hinweise strukturiert verdeutlichen.",
     ki: [
       { tools: ["chatbot"], text: "Mit Chatbots können Schlüsselbegriffe, Muster und Beziehungen in Texten, Bildern oder Diagrammen gezielt herausgearbeitet und durch einfache Visualisierungen verständlich erklärt werden." },
-      { tools: ["schabi", "fobizz"], text: "Mit schabi.ch und fobizz.com können solche Hervorhebungen mit Text, Audio, Video und Transkripten verbunden werden, sodass Zusammenhänge in verschiedenen medialen Formen sichtbar werden." },
+      { tools: ["schabi", "fobizz"], text: "Mit schabi und fobizz können solche Hervorhebungen mit Text, Audio, Video und Transkripten verbunden werden, sodass Zusammenhänge in verschiedenen medialen Formen sichtbar werden." },
       { tools: ["notebooklm"], text: "Mit Gemini Notebook können Quellen als Mindmap, Infografik oder Audio-Zusammenfassung aufbereitet werden, damit Leitideen und Beziehungen übersichtlich dargestellt werden können." },
-      { tools: ["napkin"], text: "Napkin.ai kann genutzt werden, um Texte visuell darzustellen." },
+      { tools: ["napkin"], text: "Napkin kann genutzt werden, um Texte visuell darzustellen." },
     ],
   },
   {
@@ -275,7 +308,7 @@ const LEITLINIEN = [
     alltag: "Inhalte in überschaubare Lernschritte gliedern, klare Handlungsmodelle bereitstellen und den Lernprozess durch strukturierende Hilfen sowie fokussierte Zugangswege unterstützen.",
     ki: [
       { tools: ["chatbot"], text: "Mit Chatbots können Inhalte in Teilschritte zerlegt, Schritt für Schritt erklärt und in unterschiedlichen Formen wie Text, Bild oder Beispiel aufbereitet werden." },
-      { tools: ["schabi", "fobizz"], text: "Mit schabi.ch und fobizz.com können Texte, Bilder, Audio und Video miteinander verbunden sowie Audio und Video in editierbaren Text überführt werden." },
+      { tools: ["schabi", "fobizz"], text: "Mit schabi und fobizz können Texte, Bilder, Audio und Video miteinander verbunden sowie Audio und Video in editierbaren Text überführt werden." },
       { tools: ["notebooklm"], text: "Mit Gemini Notebook können Quellen zusammengefasst, als Mindmap strukturiert oder als Audio-Zusammenfassung aufbereitet werden." },
     ],
   },
@@ -285,9 +318,9 @@ const LEITLINIEN = [
     alltag: "Transfer und Verallgemeinerung durch Merkhilfen, Scaffolding und prägnante Concept Maps fördern sowie Gelerntes in variierenden Kontexten vertiefend anwenden.",
     ki: [
       { tools: ["chatbot"], text: "Mit Chatbots können Checklisten, Merkfragen, Wiederholungen, Analogien und Anwendungsbeispiele für neue Situationen erstellt werden." },
-      { tools: ["schabi", "fobizz"], text: "Mit schabi.ch können Materialien übersichtlich gesammelt und wiederholt aufgerufen werden, und mit fobizz.com können aus Texten, Bildern, Videos oder PDFs Podcasts, Audiofassungen und Transkripte für die Wiederholung erzeugt werden." },
+      { tools: ["schabi", "fobizz"], text: "Mit schabi können Materialien übersichtlich gesammelt und wiederholt aufgerufen werden, und mit fobizz können aus Texten, Bildern, Videos oder PDFs Podcasts, Audiofassungen und Transkripte für die Wiederholung erzeugt werden." },
       { tools: ["notebooklm"], text: "Mit Gemini Notebook können aus Quellen Mindmaps, Lernkarten, Quizze und Audio-Zusammenfassungen erstellt werden, damit Schlüsselideen gesichert und auf neue Aufgaben übertragen werden können." },
-      { tools: ["napkin"], text: "Napkin.ai kann genutzt werden, um Texte visuell darzustellen." },
+      { tools: ["napkin"], text: "Napkin kann genutzt werden, um Texte visuell darzustellen." },
     ],
   },
 
@@ -298,7 +331,7 @@ const LEITLINIEN = [
     alltag: "Zugänge zu Lernumgebungen durch flexibles Tempo, vielfältige Interaktionsformen und multimodale Antwortmöglichkeiten inklusive assistiver Hilfsmittel barrierefrei gestalten.",
     ki: [
       { tools: ["chatbot", "ludia"], text: "Mit Chatbots oder Ludia können Aufgaben so vorbereitet werden, dass unterschiedliche Bearbeitungswege möglich sind, zum Beispiel schriftlich, mündlich, digital, zeichnerisch oder schrittweise mit Hilfen. Zudem können klare Arbeitsanleitungen, Navigationshilfen, Ablaufpläne oder alternative Antwortformate erstellt werden." },
-      { tools: ["schabi", "fobizz"], text: "Mit schabi.ch oder fobizz.com können Materialien, Links, Aufgaben und Abgabeformen übersichtlich bereitgestellt werden. Dadurch lassen sich Lernumgebungen so strukturieren, dass Inhalte leichter gefunden, bearbeitet und in unterschiedlicher Form eingereicht werden können." },
+      { tools: ["schabi", "fobizz"], text: "Mit schabi oder fobizz können Materialien, Links, Aufgaben und Abgabeformen übersichtlich bereitgestellt werden. Dadurch lassen sich Lernumgebungen so strukturieren, dass Inhalte leichter gefunden, bearbeitet und in unterschiedlicher Form eingereicht werden können." },
     ],
   },
   {
@@ -307,7 +340,7 @@ const LEITLINIEN = [
     alltag: "Zugang zu barrierefreien Materialien und assistiven Technologien verbessern, indem Inhalte klar strukturiert, technisch zugänglich aufbereitet und mit Hilfe von Alternativtexten, Untertiteln, Vorlesefunktionen sowie adaptiven Werkzeugen nutzbar gemacht werden.",
     ki: [
       { tools: ["chatbot"], text: "Mit Chatbots können Inhalte in verschiedenen Darstellungsformen bereitgestellt werden, zum Beispiel als Text, Bild, visuelle Erklärung oder Audio." },
-      { tools: ["schabi", "fobizz"], text: "Mit schabi.ch und fobizz.com können Materialien multimedial aufbereitet werden, sodass unterschiedliche Zugänge stärker berücksichtigt werden können." },
+      { tools: ["schabi", "fobizz"], text: "Mit schabi und fobizz können Materialien multimedial aufbereitet werden, sodass unterschiedliche Zugänge stärker berücksichtigt werden können." },
       { tools: ["notebooklm"], text: "Mit Gemini Notebook können Quellen zusammengefasst, erklärt und zusätzlich als Audio dargestellt werden." },
     ],
     hinweis: "KI-Tools können die Vorbereitung zugänglicher Materialien unterstützen. Der eigentliche Einsatz assistiver Technologien wird jedoch meist über Gerätefunktionen, Betriebssysteme, Browser oder spezialisierte Hilfsmittel ermöglicht.",
@@ -320,7 +353,7 @@ const LEITLINIEN = [
     alltag: "Verschiedene Medien zur Kommunikation nutzen, indem Inhalte und Antworten in Text, Sprache, Bild, Audio, Film oder Bewegung flexibel ausgedrückt und multimedial kombiniert werden.",
     ki: [
       { tools: ["chatbot", "ludia"], text: "Mit Chatbots oder Ludia können Aufgaben so vorbereitet werden, dass unterschiedliche Ausdrucksformen möglich sind, zum Beispiel Text, Audio, Bild, Comic, Storyboard, Dialog, Präsentation oder einfache Visualisierung. Zudem können Beispiele, Satzanfänge, Strukturhilfen oder Kriterienraster erstellt werden, damit Lernende ihre Gedanken in verschiedenen medialen Formen ausdrücken können." },
-      { tools: ["schabi", "fobizz"], text: "Mit schabi.ch oder fobizz.com können Texte, Bilder, Audio und Video kombiniert werden. Dadurch können Ergebnisse in unterschiedlichen medialen Formen erstellt, gesammelt und geteilt werden." },
+      { tools: ["schabi", "fobizz"], text: "Mit schabi oder fobizz können Texte, Bilder, Audio und Video kombiniert werden. Dadurch können Ergebnisse in unterschiedlichen medialen Formen erstellt, gesammelt und geteilt werden." },
     ],
   },
   {
@@ -329,7 +362,7 @@ const LEITLINIEN = [
     alltag: "Verschiedene Werkzeuge für Kreativität, Gestaltung und Informationsverarbeitung nutzen, indem digitale Hilfsmittel, Sprach- und Schreibwerkzeuge, Concept Maps sowie mathematische Darstellungsformen flexibel bereitgestellt werden.",
     ki: [
       { tools: ["chatbot"], text: "Mit Chatbots können Ideen gesammelt, Texte überarbeitet, Gliederungen entwickelt, Concept Maps vorbereitet und Inhalte in andere Formate übertragen werden." },
-      { tools: ["schabi", "fobizz"], text: "Mit schabi.ch und fobizz.com können Materialien gestaltet, multimedial aufbereitet und mit passenden digitalen Werkzeugen weiterbearbeitet werden." },
+      { tools: ["schabi", "fobizz"], text: "Mit schabi und fobizz können Materialien gestaltet, multimedial aufbereitet und mit passenden digitalen Werkzeugen weiterbearbeitet werden." },
       { tools: ["notebooklm"], text: "Mit Gemini Notebook können Informationen aus hochgeladenen Quellen strukturiert, erklärt und für die weitere Bearbeitung vorbereitet werden." },
     ],
   },
@@ -339,7 +372,7 @@ const LEITLINIEN = [
     alltag: "Sicherheit, Routine und selbstständige Anwendung stärken, indem Modelle, Handlungsstrategien und differenzierte Rückmeldungen bereitgestellt sowie kognitive Unterstützungen mit zunehmender Sicherheit schrittweise abgebaut werden.",
     ki: [
       { tools: ["chatbot"], text: "Mit Chatbots können Beispiele, Lösungswege, abgestufte Hilfen und direktes Feedback bereitgestellt werden." },
-      { tools: ["schabi", "fobizz"], text: "Mit schabi.ch und fobizz.com können Materialien so aufbereitet werden, dass Aufgaben in unterschiedlicher Schwierigkeit und mit verschiedenen Unterstützungen bearbeitet werden können." },
+      { tools: ["schabi", "fobizz"], text: "Mit schabi und fobizz können Materialien so aufbereitet werden, dass Aufgaben in unterschiedlicher Schwierigkeit und mit verschiedenen Unterstützungen bearbeitet werden können." },
       { tools: ["notebooklm"], text: "Mit Gemini Notebook können zentrale Inhalte aus Quellen wiederholt erklärt, zusammengefasst und in anderer Form dargestellt werden." },
     ],
   },
@@ -349,7 +382,7 @@ const LEITLINIEN = [
     alltag: "Auf mögliche Voreingenommenheiten in Kommunikations- und Ausdrucksformen achten, indem diese bewusst überprüft, vielfältige Ausdrucksformen gleichwertig dargestellt und Bevorzugungen oder Abwertungen konsequent vermieden werden.",
     ki: [
       { tools: ["chatbot"], text: "Mit Chatbots können Texte, Bilder oder Beispiele auf stereotype, einseitige oder ausgrenzende Darstellungen geprüft und sprachlich überarbeitet werden." },
-      { tools: ["schabi", "fobizz"], text: "Mit schabi.ch und fobizz.com können Inhalte in verschiedenen Ausdrucksformen sichtbar gemacht werden, sodass unterschiedliche Kommunikationsformen stärker berücksichtigt werden können." },
+      { tools: ["schabi", "fobizz"], text: "Mit schabi und fobizz können Inhalte in verschiedenen Ausdrucksformen sichtbar gemacht werden, sodass unterschiedliche Kommunikationsformen stärker berücksichtigt werden können." },
       { tools: ["notebooklm"], text: "Mit Gemini Notebook können unterschiedliche Quellen zusammengefasst und Perspektiven vergleichbar gemacht werden, sofern diese in den hochgeladenen Materialien enthalten sind." },
     ],
   },
@@ -361,7 +394,7 @@ const LEITLINIEN = [
     alltag: "Bedeutsame Ziele setzen, indem anspruchsvolle Vorhaben klar formuliert, Aufwand sowie Herausforderungen realistisch eingeschätzt und Zielsetzungen durch Checklisten oder Zeitpläne verbindlich sichtbar gemacht werden.",
     ki: [
       { tools: ["chatbot"], text: "Mit Chatbots können Ziele präzisiert, Teilziele formuliert und Vorhaben in überschaubare Schritte gegliedert werden." },
-      { tools: ["schabi", "fobizz"], text: "Mit schabi.ch und fobizz.com können Aufgaben, Arbeitsaufträge und Materialien so aufbereitet werden, dass Ziele, Zwischenschritte und erwartete Ergebnisse sichtbar bleiben." },
+      { tools: ["schabi", "fobizz"], text: "Mit schabi und fobizz können Aufgaben, Arbeitsaufträge und Materialien so aufbereitet werden, dass Ziele, Zwischenschritte und erwartete Ergebnisse sichtbar bleiben." },
       { tools: ["notebooklm"], text: "Mit Gemini Notebook können hochgeladene Quellen zusammengefasst und auf zentrale Inhalte reduziert werden, damit wichtige Schwerpunkte für die Zielsetzung erkennbar werden." },
     ],
   },
@@ -371,7 +404,7 @@ const LEITLINIEN = [
     alltag: "Das frühzeitige Erkennen von Herausforderungen und das Entwickeln von Bewältigungsstrategien unterstützen, indem mögliche Schwierigkeiten vorausschauend reflektiert und Arbeitsabläufe durch strukturierte Planungsvorlagen, Denkstrategien sowie Teilschritte geklärt werden.",
     ki: [
       { tools: ["chatbot"], text: "Mit Chatbots können mögliche Schwierigkeiten vorausgedacht, Checklisten erstellt und Strategien für einzelne Arbeitsschritte vorgeschlagen werden." },
-      { tools: ["schabi", "fobizz"], text: "Mit schabi.ch und fobizz.com können Planungsraster, Leitfäden und strukturierende Materialien bereitgestellt werden, damit Herausforderungen früh sichtbar und bearbeitbar werden." },
+      { tools: ["schabi", "fobizz"], text: "Mit schabi und fobizz können Planungsraster, Leitfäden und strukturierende Materialien bereitgestellt werden, damit Herausforderungen früh sichtbar und bearbeitbar werden." },
       { tools: ["notebooklm"], text: "Mit Gemini Notebook können Inhalte aus hochgeladenen Quellen erklärt und verdichtet werden, sodass Unsicherheiten schneller erkannt und besser eingeordnet werden können." },
     ],
   },
@@ -381,7 +414,7 @@ const LEITLINIEN = [
     alltag: "Die Wissensorganisation unterstützen, indem grafische Organizer, Notizhilfen und Anleitungen zur Kategorisierung bereitgestellt werden, um Wissen übersichtlich zu strukturieren, zu sichern und wieder aufzugreifen.",
     ki: [
       { tools: ["chatbot"], text: "Mit Chatbots können Informationen geordnet, Begriffe erklärt, Kategorien gebildet und erste Übersichten oder Concept Maps vorbereitet werden." },
-      { tools: ["schabi", "fobizz"], text: "Mit schabi.ch und fobizz.com können Inhalte in strukturierter Form gesammelt, dargestellt und mit passenden digitalen Werkzeugen weiterverarbeitet werden." },
+      { tools: ["schabi", "fobizz"], text: "Mit schabi und fobizz können Inhalte in strukturierter Form gesammelt, dargestellt und mit passenden digitalen Werkzeugen weiterverarbeitet werden." },
       { tools: ["notebooklm"], text: "Mit Gemini Notebook können hochgeladene Quellen zusammengefasst, thematisch gebündelt und auf zentrale Aussagen reduziert werden." },
     ],
   },
@@ -391,7 +424,7 @@ const LEITLINIEN = [
     alltag: "Möglichkeiten zur Überwachung und Steuerung des eigenen Lernprozesses unterstützen, indem Selbstbeobachtung und Reflexion angeleitet, Fortschritte sichtbar gemacht sowie formative Rückmeldungen und Reflexionshilfen gezielt für die weitere Entwicklung genutzt werden.",
     ki: [
       { tools: ["chatbot"], text: "Mit Chatbots können Reflexionsfragen, Rückmeldungen, einfache Selbsteinschätzungen und Kriterien für die Überprüfung von Arbeitsergebnissen erstellt werden." },
-      { tools: ["schabi", "fobizz"], text: "Mit schabi.ch und fobizz.com können Aufgabenformate, Rückmeldungen und digitale Lernprodukte so gestaltet werden, dass Fortschritte sichtbar und einzelne Entwicklungsschritte nachvollziehbar werden." },
+      { tools: ["schabi", "fobizz"], text: "Mit schabi und fobizz können Aufgabenformate, Rückmeldungen und digitale Lernprodukte so gestaltet werden, dass Fortschritte sichtbar und einzelne Entwicklungsschritte nachvollziehbar werden." },
       { tools: ["notebooklm"], text: "Mit Gemini Notebook können Quellen erneut erklärt, zusammengefasst und mit eigenen Notizen oder Fragen verglichen werden, um den eigenen Lernstand besser einzuordnen." },
     ],
   },
@@ -401,7 +434,7 @@ const LEITLINIEN = [
     alltag: "Auf Praktiken der Ausgrenzung achten, indem diese in Reflexionen gezielt benannt, gemeinschaftlich abgebaut und durch Wiedergutmachungsprozesse zur Stärkung inklusiver Beziehungen aufgelöst werden.",
     ki: [
       { tools: ["chatbot"], text: "Mit Chatbots können Formulierungen, Beispiele oder Darstellungen auf mögliche einseitige, stereotype oder ausgrenzende Inhalte geprüft und sprachlich überarbeitet werden." },
-      { tools: ["schabi", "fobizz"], text: "Mit schabi.ch und fobizz.com können Inhalte in verschiedenen Ausdrucksformen sichtbar gemacht werden, damit unterschiedliche Zugangsweisen und Perspektiven stärker berücksichtigt werden können." },
+      { tools: ["schabi", "fobizz"], text: "Mit schabi und fobizz können Inhalte in verschiedenen Ausdrucksformen sichtbar gemacht werden, damit unterschiedliche Zugangsweisen und Perspektiven stärker berücksichtigt werden können." },
       { tools: ["notebooklm"], text: "Mit Gemini Notebook können unterschiedliche hochgeladene Quellen zusammengefasst und miteinander verglichen werden, sodass verschiedene Sichtweisen erkennbar werden können." },
     ],
   },
@@ -412,8 +445,8 @@ const LEITLINIEN = [
   ENTWURF – bitte fachlich prüfen. "leitlinien" verweist auf die Nummern oben.
 */
 const SITUATIONEN = [
-  { id: "auftraege", icon: "📄", bild: "bilder/situation-auftraege.png", text: "Lernende benötigen Unterstützung beim Erschliessen von Texten und Arbeitsaufträgen.", leitlinien: ["1.1", "2.2", "3.3", "8.1"] },
-  { id: "fachbegriffe", icon: "🔣", bild: "bilder/situation-fachbegriffe.png", text: "Lernende brauchen Hilfen beim Entschlüsseln von Fachbegriffen, Formeln oder Symbolen.", leitlinien: ["2.1", "2.2", "2.5"] },
+  { id: "auftraege", icon: "📄", bild: "bilder/situation-auftraege.png", text: "Lernende brauchen Unterstützung beim Verstehen von Texten und Arbeitsaufträgen.", leitlinien: ["1.1", "2.2", "3.3", "8.1"] },
+  { id: "fachbegriffe", icon: "🔣", bild: "bilder/situation-fachbegriffe.png", text: "Lernende brauchen Unterstützung beim Verstehen von Fachbegriffen, Formeln oder Symbolen.", leitlinien: ["2.1", "2.2", "2.5"] },
   { id: "mehrsprachig", icon: "🌍", bild: "bilder/situation-mehrsprachig.png", text: "Lernende bringen vielfältige Erst- und Zweitsprachen mit.", leitlinien: ["2.3", "2.4", "1.2"] },
   { id: "motivation", icon: "🔋", bild: "bilder/situation-motivation.png", text: "Lernende zeigen aktuell wenig Interesse oder Motivation für das Lernen.", leitlinien: ["7.1", "7.2", "7.3", "9.1"] },
   { id: "heterogen", icon: "📶", bild: "bilder/situation-heterogen.png", text: "Lernende weisen stark heterogene Lernstände und Voraussetzungen auf.", leitlinien: ["8.2", "5.3", "4.1"] },
